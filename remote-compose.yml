@@ -1,0 +1,34 @@
+version: '2.4'
+# Direct HTTPS only. Use a separate Compose project and your own matching certificate.
+services:
+  web:
+    image: hj1262-remote:0.5.5
+    build:
+      context: .
+      dockerfile: Dockerfile.nas
+    command: ["node","nas.mjs","--https"]
+    environment:
+      LAB_DOCKER: "1"
+      LAB_PUBLIC_ORIGIN: "${LAB_PUBLIC_ORIGIN:?Provide an HTTPS origin}"
+    ports:
+      - "127.0.0.1:64443:18443/tcp"
+    volumes:
+      - remote_db:/app/data
+      - remote_private:/app/private
+      - ./tls:/run/hj-tls:ro
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 384m
+    cpus: 0.75
+    pids_limit: 96
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
+    restart: "on-failure:3"
+volumes:
+  remote_db: {}
+  remote_private: {}

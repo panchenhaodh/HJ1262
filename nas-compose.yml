@@ -1,0 +1,21 @@
+version: '2.4'
+services:
+  lab:
+    image: hj1262-lab:0.5.5
+    build:
+      context: .
+      dockerfile: Dockerfile.nas
+    ports:
+      - "127.0.0.1:18080:18080"
+    volumes:
+      - labdb:/app/data
+      - labprivate:/app/private
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+volumes:
+  labdb: {}
+  labprivate: {}

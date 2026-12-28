@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#007c70">
+<title>嗅辨实验室 · 判定师端</title>
+<link rel="stylesheet" href="./app.css">
+<link rel="stylesheet" href="./sequence.css">
+<link rel="stylesheet" href="./roster.css">
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<header><div class="wrap top">
+  <a class="brand" href="#queue"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 11h11a3 3 0 1 0-3-3M6 16h18a2.7 2.7 0 1 0-2.7-2.7M6 21h12a2.7 2.7 0 1 1-2.7 2.7"/></svg>嗅辨实验室</a>
+  <nav>
+    <a href="#queue" data-icon="layers">样品序列<span id="qbadge" hidden></span></a>
+    <a href="#home" data-icon="flask" hidden>当前嗅辨</a>
+    <a href="#stations" data-icon="screens">六工位联调</a>
+    <a href="#history" data-icon="archive">实验记录</a>
+    <a href="#roster" data-icon="users">嗅辨员管理</a>
+    <a href="#checks" data-icon="chart">算例核验</a>
+  </nav>
+  <div class="role"><span id="network" class="status">连接中</span><span class="divider"></span><span class="avatar" data-icon="user"></span>判定师
+    <form id="logout" method="post" action="./logout" hidden><button type="submit" class="textbtn">退出</button></form>
+  </div>
+</div></header>
+<main class="wrap" id="main"><div class="empty">正在连接实验服务…</div></main>
+<footer class="wrap"><span>HJ 1262—2022　环境空气和废气　臭气的测定　三点比较式臭袋法</span><span id="mode">本机模拟 · 仅供测试</span></footer>
+<div id="toast" role="alert" hidden></div>
+<dialog id="dialog"></dialog>
+<dialog id="queue-dialog"></dialog>
+</body>
+</html>

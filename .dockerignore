@@ -1,0 +1,9 @@
+*
+!server.mjs
+!nas.mjs
+!init-nas.mjs
+!package.json
+!public
+!lib
+!public/**
+!lib/**

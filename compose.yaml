@@ -1,0 +1,15 @@
+services:
+  simulator:
+    build: .
+    environment:
+      LAB_LAN_IP: "${LAB_LAN_IP:-127.0.0.1}"
+    ports:
+      - "${LAB_LAN_IP:-127.0.0.1}:8080-8086:8080-8086"
+    volumes:
+      - lab_data:/app/data
+    restart: unless-stopped
+    read_only: true
+    cap_drop:
+      - ALL
+volumes:
+  lab_data: {}

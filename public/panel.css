@@ -1,0 +1,281 @@
+:root {
+  --ink: #142e2a;
+  --teal: #007c70;
+  --green: #00695e;
+  --muted: #60756f;
+  --line: #d5e1dd;
+  --warn: #956014;
+  --pad: clamp(17px, 5vw, 30px);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: var(--ink);
+  background: #f4f6f5;
+  -webkit-text-size-adjust: 100%;
+}
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body, h1, h2, p { margin: 0 }
+button, select, input { color: inherit; font: inherit }
+button, label, select {
+  cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+}
+button {
+  display: inline-flex; border: 0; border-radius: 11px; background: none;
+  align-items: center; justify-content: center; gap: 6px; padding: 0;
+  min-height: 44px; font-size: 14px;
+}
+button:focus-visible, select:focus-visible, input:focus-visible + span {
+  outline: 3px solid #60bcb3; outline-offset: 3px;
+}
+button:disabled { cursor: default }
+button:active:not(:disabled) { transform: translateY(1px) }
+.defs { position: absolute; width: 0; height: 0; overflow: hidden }
+.icon {
+  width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8;
+  stroke-linejoin: round; stroke-linecap: round; flex-shrink: 0;
+}
+main {
+  width: min(100% - 28px, 500px); margin: auto;
+  padding: calc(env(safe-area-inset-top) + clamp(0px, 6svh - 40px, 46px)) 0 calc(env(safe-area-inset-bottom) + 8px);
+}
+header, footer { display: flex; align-items: center; padding: 0 4px }
+header { min-height: 70px; gap: 9px }
+.logo { width: 33px; height: 33px; border-radius: 10px; background: var(--teal); color: white; stroke-width: 1.9 }
+header strong { font-size: 17px; letter-spacing: .4px }
+.role { font-size: 13px; color: var(--muted); padding-left: 9px; border-left: 1px solid #c2d1cc }
+#network {
+  margin-left: auto; display: flex; align-items: center; gap: 6px;
+  color: var(--muted); font-size: 13px; white-space: nowrap;
+}
+#network::before {
+  content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor;
+  box-shadow: 0 0 0 3px #91a59f16;
+}
+#network[data-ok="true"] { color: var(--green) }
+#network[data-ok="true"]::before { background: #10a579; box-shadow: 0 0 0 3px #17a87a17 }
+#network[data-ok="false"] { color: var(--warn) }
+article {
+  background: white; border-radius: 22px; overflow: hidden;
+  box-shadow: 0 5px 22px #193c3510, 0 0 0 1px #142e2a0d;
+}
+.identity {
+  padding: 19px var(--pad); display: flex; flex-wrap: wrap; align-items: center; gap: 7px 13px;
+  color: #e5f9f3; background: linear-gradient(115deg, #164641, #08594e);
+}
+.seat, #group { display: flex; align-items: center; gap: 5px; font-size: 13px }
+#seat, #group strong {
+  font-variant-numeric: tabular-nums; color: #fff; font-size: 23px; line-height: 32px; font-weight: 650;
+}
+#name {
+  font-size: 14px; padding-left: 13px; border-left: 1px solid #ffffff54;
+  overflow-wrap: anywhere; max-width: 100%;
+}
+#group { margin-left: auto; color: #ccede4 }
+#group strong { color: #acfae4; letter-spacing: .04em }
+#notice, #httpNotice { background: #fff7e7; color: #84520d; font-size: 14px; line-height: 1.6; padding: 12px var(--pad) }
+footer {
+  justify-content: space-between; font-size: 12px; color: var(--muted); padding-top: 5px;
+}
+#logout { margin-left: auto; margin-right: 8px }
+#logout button { width: 44px; font-size: 13px }
+#sync { font-size: 13px; color: var(--green); min-width: 74px }
+#sync:disabled { color: var(--muted) }
+#sync svg { width: 15px; height: 15px }
+
+#standby {
+  padding: clamp(42px, 9svh, 85px) var(--pad) clamp(62px, 11svh, 110px);
+  text-align: center;
+}
+.art { position: relative; width: min(94%, 295px); margin: 0 auto 22px }
+.trio { display: block; width: 100% }
+.emblem {
+  position: absolute; right: 19%; bottom: 7%; width: 17%; aspect-ratio: 1; display: grid;
+  place-items: center; color: white; background: var(--teal); border-radius: 50%;
+  border: 4px solid white; box-shadow: 0 2px 6px #142e2a14;
+}
+.emblem .icon { width: 66%; height: 66%; stroke-width: 2 }
+[data-tone="warning"] .emblem { background: #aa6e1a }
+h1, legend { font-size: clamp(20px, 5.6vw, 23px); line-height: 1.42; font-weight: 650 }
+p { font-size: 14px; line-height: 1.6; color: var(--muted); margin-top: 7px }
+#received {
+  display: inline-flex; align-items: center; gap: 9px; border-radius: 9px; padding: 8px 12px;
+  font-size: 13px; margin-top: 18px; color: var(--green); background: #eff8f4;
+}
+#receipt { font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums }
+
+#standby.has-personal { min-height: 0; padding: 16px var(--pad) 0; text-align: left }
+#standby.has-personal .art, #standby.has-personal #statusDetail, #standby.has-personal #received { display: none }
+#standby.has-personal h1 { color: var(--green); font-weight: 500; font-size: 13px }
+#personal { padding: 5px var(--pad) 12px; overflow-wrap: anywhere; font-variant-numeric: tabular-nums }
+.record-heading, .record-meta { display: flex; align-items: center; justify-content: space-between; gap: 6px }
+.record-heading h2 { font-size: clamp(16px, 4.7vw, 20px); line-height: 1.45; font-weight: 650 }
+#personalStatus {
+  color: var(--warn); background: #fff7e7; border-radius: 7px;
+  padding: 4px 7px; font-size: 12px; white-space: nowrap;
+}
+#personalStatus[data-signed="true"], #personalSigned { color: var(--green); background: #eaf7f3 }
+#personalProject { margin-top: 11px; color: var(--ink); white-space: pre-wrap }
+#personalHint { display: block; text-align: center }
+.record-meta, #personalLegend { color: var(--muted); font-size: 13px; margin-top: 5px }
+#personal table {
+  width: 100%; margin-top: 13px; border-spacing: 0; table-layout: fixed;
+  border: 1px solid var(--line); border-radius: 10px; overflow: hidden; text-align: center;
+}
+#personal th { background: #f1f6f4; color: #47625c; padding: 8px 0; font-size: 13px; font-weight: 500 }
+#personal td { border-top: 1px solid #e2ebe8; font-size: 14px; padding: 8px 2px }
+#personal td:nth-child(2) { color: var(--green); font-weight: 650; letter-spacing: 1px }
+#personalForm { margin-top: 16px }
+#personalForm label { font-size: 13px; line-height: 1.55 }
+#personalForm .options input, #personalForm select {
+  display: block; margin-top: 5px; width: 100%; min-width: 0; min-height: 44px; padding: 0 10px;
+  font-size: 16px; background: white; border: 1px solid #c0d1cc; border-radius: 9px;
+}
+#personalForm select { text-overflow: ellipsis; padding-right: 4px }
+#personalForm select:disabled { color: var(--muted); cursor: default }
+#personalForm input[readonly] { background: #f1f6f4; border-color: var(--line); color: var(--green) }
+#personalForm input:focus-visible { outline: 2px solid var(--teal); outline-offset: 1px }
+#personalForm input::placeholder { font-size: 14px; color: #728580 }
+@media (max-width: 450px) {
+  #personalForm .options { flex-direction: column }
+  #personalForm .options > div {
+    display: grid; grid-template-columns: 5.25em minmax(0, 1fr); gap: 8px; align-items: center; font-size: 13px;
+  }
+  #personalForm .options input, #personalForm select { margin-top: 0 }
+}
+.record-check { display: flex; align-items: flex-start; gap: 9px; margin: 4px 0 }
+.record-check label { padding: 12px 0; flex: 1 }
+#personalCheck { width: 19px; height: 19px; margin: 12px 0 0; accent-color: var(--teal); cursor: pointer }
+#confirmPersonal { width: 100% }
+#personalSigned {
+  border-radius: 10px; padding: 12px; margin-top: 16px; line-height: 1.75; font-size: 13px;
+}
+#personalSigned strong { font-size: 15px }
+#personalError { color: #9a4311 }
+
+#answer { padding: 25px var(--pad) 12px }
+fieldset { border: 0; padding: 0; margin: 0; min-inline-size: 0 }
+legend { padding: 0 }
+.options { display: flex; gap: clamp(8px, 2.5vw, 13px) }
+.options > * { flex: 1; min-width: 0 }
+label { position: relative; user-select: none }
+label input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0 }
+label > span {
+  display: flex; align-items: center; justify-content: center; border-radius: 13px;
+  box-shadow: inset 0 0 0 1.5px var(--line);
+  transition: box-shadow .12s, background .12s; background: #fbfcfc;
+}
+input:checked + span {
+  box-shadow: inset 0 0 0 2px var(--teal); background: #eaf9f4; color: var(--green);
+}
+.bags { margin-top: 16px }
+.bag-option { flex-direction: column; padding: 10px 0 14px; gap: 10px }
+.bag { width: 82%; max-width: 110px; aspect-ratio: 118 / 136; position: relative }
+.bag svg { width: 100%; height: 100% }
+.bag b {
+  position: absolute; left: 50%; top: 59%; transform: translate(-50%, -50%);
+  font-size: clamp(19px, 5.9vw, 27px); font-weight: 700;
+}
+.marker {
+  width: 21px; height: 21px; padding: 2px; border-radius: 50%;
+  stroke-width: 3.2; color: transparent; background: white; box-shadow: inset 0 0 0 1.5px #adc3be;
+}
+input:checked + span .marker { color: white; background: var(--teal); box-shadow: none }
+#certainty { margin-top: 23px }
+#certainty legend { font-size: 16px }
+.confidence { margin-top: 11px }
+.confidence span { font-size: 16px; font-weight: 600; min-height: 51px }
+.primary {
+  background: var(--teal); color: white; font-size: 16px; font-weight: 600; min-height: 51px;
+}
+.primary:disabled { color: #617873; background: #e4ebe9 }
+#submit, #issue { width: 100% }
+#submit { margin-top: 26px }
+#issue { color: var(--muted); margin-top: 4px; font-size: 13px }
+#issue:disabled { opacity: .55 }
+dialog {
+  width: min(88vw, 360px); border: 0; padding: 25px 22px 22px; border-radius: 20px;
+  color: var(--ink); box-shadow: 0 20px 80px #11292336;
+}
+dialog::backdrop { background: #0b292677 }
+dialog h2 { font-size: 19px; line-height: 1.45 }
+dialog select {
+  width: 100%; margin-top: 15px; min-height: 48px; background: white; border: 1px solid var(--line);
+  border-radius: 10px; padding: 0 10px; font-size: 16px;
+}
+dialog .options { margin-top: 22px }
+#cancel { background: #eef3f1; font-size: 16px }
+@media (max-width: 374px) {
+  main { width: calc(100% - 20px) }
+  .role { display: none }
+  .identity { gap: 5px 8px; padding: 14px }
+  #name { font-size: 13px; padding-left: 8px }
+  #seat, #group strong { font-size: 20px }
+}
+@media (max-height: 720px) {
+  main { padding-top: env(safe-area-inset-top) }
+  header { min-height: 56px }
+  .identity { padding-block: 12px }
+  #answer { padding-block: 17px 4px }
+  .bag { max-width: 75px }
+  .bag-option { padding: 7px 0 9px; gap: 7px }
+  #certainty, #submit { margin-top: 15px }
+  .confidence span, .primary { min-height: 46px }
+}
+@media (prefers-reduced-motion: reduce) {
+  label > span { transition: none }
+}
+
+/* Compact workstations are embedded together in the operator's simulator. */
+.compact { background: white }
+.compact main { width: 100%; padding: 0 }
+.compact header, .compact footer > span, .compact fieldset p { display: none }
+.compact article { border-radius: 0; box-shadow: none }
+.compact .identity { padding: 5px 14px; gap: 13px }
+.compact #seat, .compact #group strong { font-size: 19px }
+.compact #network { margin: 0; font-size: 12px; color: #ffe7b9 }
+.compact #network[data-ok="true"] { color: #aff5da }
+.compact #network[data-ok="true"]::before { background: #8de9bc }
+.compact #notice, .compact #httpNotice { padding: 5px 14px; font-size: 12px }
+.compact #standby { padding: 13px 12px 0; min-height: 225px }
+.compact .art { width: 154px; margin-bottom: 8px }
+.compact .emblem { border-width: 2px }
+.compact h1 { font-size: 17px }
+.compact p { font-size: 13px; margin-top: 4px }
+.compact #received { margin-top: 10px; padding: 5px 10px; font-size: 12px }
+.compact #receipt { font-size: 13px }
+.compact #standby.has-personal { padding: 8px 14px 0; min-height: 0 }
+.compact #personal { padding: 2px 14px 0 }
+.compact #personalProject, .compact #personal table, .compact #personalForm,
+.compact #personalSigned { margin-top: 7px }
+.compact .record-meta { margin-top: 1px }
+.compact #personal th, .compact #personal td { padding: 5px 1px }
+.compact #personalForm .options input, .compact #personalForm select, .compact #personal button {
+  min-height: 38px; font-size: 14px;
+}
+.compact .record-check label { padding: 8px 0 }
+.compact #personalCheck { margin-top: 8px }
+.compact #answer:not([hidden]) {
+  display: grid; padding: 11px 14px 0; grid-template-columns: 1fr 106px; gap: 10px 8px;
+}
+.compact fieldset { grid-column: 1 / -1 }
+.compact legend { font-size: 14px }
+.compact .options { gap: 8px }
+.compact .bags { margin-top: 6px }
+.compact label > span { border-radius: 9px }
+.compact .bag-option { padding: 4px 0; position: relative }
+.compact .bag { max-width: 62px }
+.compact .bag b { font-size: 18px }
+.compact .marker { position: absolute; right: 5px; top: 5px; width: 14px; height: 14px; padding: 1px }
+.compact #certainty { margin: 0 }
+.compact #certainty legend { float: left; font-size: 13px; line-height: 36px; margin-right: 13px }
+.compact .confidence { margin: 0 }
+.compact .confidence span { min-height: 36px; font-size: 14px }
+.compact #submit, .compact #issue {
+  margin: 0; min-height: 39px; font-size: 14px; border-radius: 8px;
+}
+.compact #issue { font-size: 12px; gap: 3px; background: #f4f6f5 }
+.compact footer { justify-content: flex-end; padding: 0 12px }
+.compact #sync, .compact #logout button { min-height: 31px; font-size: 12px }
+.compact dialog { padding: 16px; border-radius: 14px }
+.compact dialog h2 { font-size: 16px }
+.compact dialog select { min-height: 40px; font-size: 14px }
+.compact dialog button { min-height: 40px; font-size: 14px }
